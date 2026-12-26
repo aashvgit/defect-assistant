@@ -40,3 +40,13 @@ def query(sql, max_rows=50):
         return {"error": str(e)}
     finally:
         con.close()
+
+def log_many(results, line="unknown", source="batch", ts=None):
+    init_db()
+    ts = ts or datetime.now().isoformat(timespec="seconds")
+    with sqlite3.connect(DB) as con:
+        con.executemany(
+            "INSERT INTO inspections (ts, image, defect_type, confidence, line, source) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            [(ts, r["image"], r["defect_type"], r["confidence"], line, source)
+             for r in results])

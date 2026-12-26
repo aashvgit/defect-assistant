@@ -1,8 +1,5 @@
 from app.assistant import new_chat, chat
-
 s = new_chat()
-print(chat(s, "What defect is this?", "data/samples/scratches_241.jpg"))
+print(chat(s, "Inspect the folder data/batch_demo for line_C and summarize."))
 print("\n---\n")
-print(chat(s, "And how serious is it for a steel sheet?"))
-print("\n---\n")
-print(chat(s, "Check this one too.", "data/samples/inclusion_241.jpg"))
+print(chat(s, "How many batch inspections are logged and what share were uncertain?"))
